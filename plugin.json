@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "id": "token-ledger",
+  "name": "@name",
+  "icon": "arrowUpRight",
+  "description": "@description",
+  "keywords": "token ledger cost spend ai usage claude codex gemini cindy hermes antigravity dsh cache sankey heatmap budget 算力 账本 花费 统计 缓存",
+  "kind": "third-party",
+  "trust": "full",
+  "version": "0.1.0",
+  "min_ihub": "0.1.0",
+  "license": "MIT",
+  "enable": {
+    "default": true
+  },
+  "faces": {
+    "routes": [
+      {
+        "method": "GET",
+        "path": "/api/token-ledger/snapshot",
+        "handler": "_route_snapshot",
+        "params": [
+          {
+            "name": "days",
+            "type": "int",
+            "required": false,
+            "default": 30,
+            "ge": 1,
+            "le": 365,
+            "help": "@param.days"
+          },
+          {
+            "name": "agent",
+            "type": "str",
+            "required": false,
+            "default": "",
+            "help": "@param.agent"
+          },
+          {
+            "name": "project",
+            "type": "str",
+            "required": false,
+            "default": "",
+            "help": "@param.project"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/token-ledger/options",
+        "handler": "_route_options_get",
+        "params": []
+      },
+      {
+        "method": "POST",
+        "path": "/api/token-ledger/options",
+        "handler": "_route_options_save"
+      },
+      {
+        "method": "GET",
+        "path": "/api/token-ledger/assets/{name}",
+        "handler": "_route_asset",
+        "params": []
+      }
+    ],
+    "mcp": [
+      {
+        "name": "token_ledger_summary",
+        "description": "@mcp.summary",
+        "handler": "mcp_summary",
+        "params": [
+          {
+            "name": "days",
+            "type": "int",
+            "required": false,
+            "default": 7,
+            "help": "@param.days"
+          },
+          {
+            "name": "agent",
+            "type": "str",
+            "required": false,
+            "default": "",
+            "help": "@param.agent"
+          },
+          {
+            "name": "project",
+            "type": "str",
+            "required": false,
+            "default": "",
+            "help": "@param.project"
+          }
+        ]
+      },
+      {
+        "name": "token_ledger_projects",
+        "description": "@mcp.projects",
+        "handler": "mcp_projects",
+        "params": [
+          {
+            "name": "days",
+            "type": "int",
+            "required": false,
+            "default": 30,
+            "help": "@param.days"
+          }
+        ]
+      }
+    ],
+    "cli": {
+      "command": "token-ledger",
+      "help": "@cli.help",
+      "subcommands": [
+        {
+          "name": "status",
+          "implicit": true,
+          "help": "@cli.status",
+          "handler": "_cli_status",
+          "params": [
+            {
+              "name": "days",
+              "type": "int",
+              "required": false,
+              "default": 7,
+              "help": "@param.days"
+            },
+            {
+              "name": "agent",
+              "type": "str",
+              "required": false,
+              "default": "",
+              "help": "@param.agent"
+            }
+          ]
+        },
+        {
+          "name": "projects",
+          "help": "@cli.projects",
+          "handler": "_cli_projects",
+          "params": [
+            {
+              "name": "days",
+              "type": "int",
+              "required": false,
+              "default": 30,
+              "help": "@param.days"
+            }
+          ]
+        },
+        {
+          "name": "snapshot",
+          "help": "@cli.snapshot",
+          "handler": "_cli_snapshot",
+          "params": [
+            {
+              "name": "days",
+              "type": "int",
+              "required": false,
+              "default": 30,
+              "help": "@param.days"
+            },
+            {
+              "name": "agent",
+              "type": "str",
+              "required": false,
+              "default": "",
+              "help": "@param.agent"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "presentation": {
+    "launcher": true,
+    "panel": "panel/index.html"
+  }
+}
