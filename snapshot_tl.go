@@ -113,11 +113,11 @@ func (s *tlScanner) Snapshot(days int, agentFilter, projectFilter string) map[st
 	byAgent, byModel, byProject := map[string]*groupEnt{}, map[string]*groupEnt{}, map[string]*groupEnt{}
 	ordA, ordM, ordP := []string{}, []string{}, []string{}
 	type sessEnt struct {
-		data     map[string]any
-		lastTS   int64
+		data            map[string]any
+		lastTS          int64
 		in, out, cr, cw int64
-		tokens   int64
-		usd, sav float64
+		tokens          int64
+		usd, sav        float64
 	}
 	bySess := map[string]*sessEnt{}
 	ordSess := []string{}
@@ -336,7 +336,7 @@ func (s *tlScanner) Snapshot(days int, agentFilter, projectFilter string) map[st
 			"cache_hit_pct": cacheHitPct, "cache_saved_usd": roundDigitsTL(periodSaved, 4), "cache_saved_human": formatUSD(periodSaved, cur, rate),
 			"today_saved_usd": roundDigitsTL(todaySaved, 4), "sessions": len(periodSessions), "burn_rate_hr": burnRate,
 			"daily_budget_pct": roundDigitsTL(mathMinFloat(999.0, todayUSD/mathMaxFloat(0.01, opts.DailyBudgetUSD)*100.0), 1),
-			"in_tokens": totIn, "out_tokens": totOut, "cache_read_tokens": totCR, "cache_write_tokens": totCW,
+			"in_tokens":        totIn, "out_tokens": totOut, "cache_read_tokens": totCR, "cache_write_tokens": totCW,
 		},
 		"daily": dailyList,
 		"hourly_today": func() []map[string]any {
@@ -346,7 +346,7 @@ func (s *tlScanner) Snapshot(days int, agentFilter, projectFilter string) map[st
 			return hourly
 		}(),
 		"agents": agentsList, "models": modelsList, "projects": projectsList,
-		"sankey": map[string]any{"agents": sanAgents, "models": sanModels, "projects": sanProjects, "links": sankeyLinks},
+		"sankey":   map[string]any{"agents": sanAgents, "models": sanModels, "projects": sanProjects, "links": sankeyLinks},
 		"sessions": sessions30,
 	}
 }

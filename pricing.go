@@ -16,7 +16,7 @@ import (
 var pricingRulesJSON []byte
 
 type priceRate struct {
-	Needle string
+	Needle          string
 	In, Out, CR, CW float64
 }
 
@@ -146,14 +146,14 @@ func formatUSD(amount float64, currency string, rate float64) string {
 }
 
 type ledgerOptions struct {
-	Currency        string  `json:"currency"`
-	USDCNY          float64 `json:"usd_cny"`
-	DailyBudgetUSD  float64 `json:"daily_budget_usd"`
+	Currency         string  `json:"currency"`
+	USDCNY           float64 `json:"usd_cny"`
+	DailyBudgetUSD   float64 `json:"daily_budget_usd"`
 	MonthlyBudgetUSD float64 `json:"monthly_budget_usd"`
 }
 
 func optionsPath() string {
-	return filepath.Join(kit.ConfigRoot(), "token-ledger.json")
+	return pluginDataPath("token-ledger.json")
 }
 
 func defaultOptions() ledgerOptions {
@@ -209,7 +209,7 @@ func saveOptions(body map[string]any) ledgerOptions {
 
 func hostThemeTL() string {
 	dir := kit.ConfigRoot()
-	for _, name := range []string{"wall.yaml", "ihub.yaml"} {
+	for _, name := range []string{"ihub.yaml"} {
 		if b, err := os.ReadFile(filepath.Join(dir, name)); err == nil {
 			for _, ln := range strings.Split(string(b), "\n") {
 				t := strings.TrimSpace(strings.SplitN(ln, "#", 2)[0])
@@ -266,4 +266,21 @@ func maxI64s(a, b int64) int64 {
 		return a
 	}
 	return b
+}
+
+func pluginDataPath(fileName string) string {
+	dir := strings.TrimSpace(os.Getenv("IHUB_DATA_DIR"))
+	if dir == "" {
+		dir = filepath.Join(kit.ConfigRoot(), "data", "token-ledger")
+	}
+	target := filepath.Join(dir, fileName)
+	if _, err := os.Stat(target); os.IsNotExist(err) {
+		legacy := filepath.Join(kit.ConfigRoot(), fileName)
+		if fi, lerr := os.Stat(legacy); lerr == nil && !fi.IsDir() {
+			if os.MkdirAll(filepath.Dir(target), 0o755) == nil {
+				_ = os.Rename(legacy, target)
+			}
+		}
+	}
+	return target
 }

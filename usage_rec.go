@@ -69,7 +69,7 @@ func stemName(path string) string {
 // ---------------- Project name heuristics ----------------
 
 var (
-	hexIDRe = regexp.MustCompile(`(?i)^[0-9a-f]{4,32}$`)
+	hexIDRe     = regexp.MustCompile(`(?i)^[0-9a-f]{4,32}$`)
 	genericDirs = map[string]bool{
 		"": true, "/": true, "users": true, "home": true, "projects": true, "documents": true, "desktop": true, "downloads": true,
 		"library": true, "application support": true, "tmp": true, "var": true, "private": true, "opt": true, "src": true,

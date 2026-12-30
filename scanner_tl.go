@@ -72,8 +72,8 @@ func (s *tlScanner) discoverFiles(cutoffSec float64) []foundFile {
 	})
 	addGlob("claude", filepath.Join(claudeRoot, "projects"), "*/*/subagents/*.jsonl", func(p string) string {
 		// parents[0]=subagents, parents[1]=session-dir, parents[2]=<proj> dir
-		d := filepath.Dir(p)            // subagents (parents[0])
-		d2 := filepath.Dir(d)           // session dir (parents[1])
+		d := filepath.Dir(p)                                      // subagents (parents[0])
+		d2 := filepath.Dir(d)                                     // session dir (parents[1])
 		return claudeProjectName(filepath.Base(filepath.Dir(d2))) // parents[2]
 	})
 
