@@ -1,6 +1,6 @@
 {
   "id": "token-ledger",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "name": {
     "en": "Token Ledger",
     "zh-CN": "算力账本"
