@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Token Ledger</title>
+  <link rel="stylesheet" href="/api/token-ledger/assets/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand-box">
+        <div class="brand-mark">TL</div>
+        <div>
+          <div class="brand-title" id="brandTitle">Token Ledger</div>
+          <div class="brand-sub" id="brandSub">Local AI Compute Observatory</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="seg" id="daysSeg">
+          <button data-days="7">7D</button>
+          <button data-days="30" class="active">30D</button>
+          <button data-days="90">90D</button>
+        </div>
+        <div class="seg" id="curSeg">
+          <button data-cur="USD" class="active">USD $</button>
+          <button data-cur="CNY">CNY ¥</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="agent-bar" id="agentBar"></div>
+
+    <!-- 4 Hero KPI Cards -->
+    <section class="kpi-grid">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label" id="lToday">Today's Equivalent Spend</span>
+          <span class="card-meta" id="vBurnRate">$0.00/hr</span>
+        </div>
+        <div class="kpi-val gold" id="vToday">$0.00</div>
+        <div class="progress-track"><div class="progress-fill" id="budgetFill" style="width:0%"></div></div>
+        <div class="kpi-foot">
+          <span id="vTodayTokens">0 tokens</span>
+          <span id="vBudgetPct">0% budget</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label" id="lPeriod">Period Spend</span>
+          <span class="card-meta" id="vSessions">0 sessions</span>
+        </div>
+        <div class="kpi-val" id="vPeriod">$0.00</div>
+        <div class="stack-bar" id="tokenStack"></div>
+        <div class="kpi-foot">
+          <span id="vPeriodTokens">0 tokens</span>
+          <span id="vRatioHint">In / Out / Cache</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label" id="lCache">Prompt Cache Hit Rate</span>
+          <span class="card-meta" id="vCacheTokens">0 cached</span>
+        </div>
+        <div class="gauge-row">
+          <div>
+            <div class="kpi-val green" id="vCachePct">0%</div>
+            <div class="card-meta" style="margin-top:4px" id="lCacheDesc">Served from prompt cache</div>
+          </div>
+          <svg class="gauge-svg" viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="25" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="5.5" />
+            <circle id="gaugeArc" cx="32" cy="32" r="25" fill="none" stroke="var(--green)" stroke-width="5.5"
+                    stroke-linecap="round" stroke-dasharray="157.08" stroke-dashoffset="157.08"
+                    transform="rotate(-90 32 32)" style="transition:stroke-dashoffset .5s ease" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label" id="lSaved">Saved by Caching</span>
+          <span class="card-meta" id="lSavedTag">Avoided input cost</span>
+        </div>
+        <div class="kpi-val gold" id="vSaved">$0.00</div>
+        <div class="kpi-foot" style="margin-top:auto">
+          <span id="vSavedNote">Prompt cache efficiency dividend</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Row 1: Spline Area Chart + 90-Day Burn Heatmap -->
+    <section class="bento-2">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label" id="hSpline">Daily Spend Rhythm</span>
+          <span class="card-meta" id="vSplinePeak"></span>
+        </div>
+        <div class="chart-host" id="splineHost"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label" id="hHeatmap">90-Day Burn Heatmap</span>
+          <span class="card-meta" id="vActiveDays"></span>
+        </div>
+        <div class="heatmap-wrap">
+          <div class="heatmap-grid" id="heatmapGrid"></div>
+          <div class="heat-legend">
+            <span id="lHeatLess">Quiet</span>
+            <div class="heat-swatches">
+              <i style="background:var(--heat-0)"></i>
+              <i style="background:var(--heat-1)"></i>
+              <i style="background:var(--heat-2)"></i>
+              <i style="background:var(--heat-3)"></i>
+              <i style="background:var(--heat-4)"></i>
+            </div>
+            <span id="lHeatMore">Peak Burn</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Row 2: Full-Width Sankey Flow Diagram -->
+    <section class="card">
+      <div class="card-head">
+        <span class="card-label" id="hSankey">Compute Cost Flow · Agent → Model → Project</span>
+        <span class="card-meta" id="lSankeyHint">Hover any ribbon to trace spend</span>
+      </div>
+      <div class="sankey-host" id="sankeyHost"></div>
+    </section>
+
+    <!-- Bento Row 3: Projects + Models/Sessions -->
+    <section class="bento-even">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label" id="hProjects">Top Projects by Compute Cost</span>
+          <span class="card-meta" id="lProjHint">Click to filter</span>
+        </div>
+        <div class="rank-list" id="projectsList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label" id="hRightTitle">Models &amp; Heavy Sessions</span>
+          <div class="seg" id="rightSeg">
+            <button data-rtab="models" class="active" id="tabModels">Models</button>
+            <button data-rtab="sessions" id="tabSessions">Sessions</button>
+          </div>
+        </div>
+        <div class="rank-list" id="rightList"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="tooltip" id="tooltip">
+    <div class="tt-h" id="ttH"></div>
+    <div class="tt-b" id="ttB"></div>
+  </div>
+
+  <script src="/api/token-ledger/assets/charts.js"></script>
+  <script src="/api/token-ledger/assets/app.js"></script>
+</body>
+</html>

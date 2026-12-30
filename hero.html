@@ -1,0 +1,92 @@
+<!doctype html><meta charset="utf-8">
+<style>
+  :root { color-scheme: dark light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 2px 1px 0; color: #e8ecf1; background: transparent;
+    font: 12px/1.35 system-ui, -apple-system, "PingFang SC", sans-serif;
+    -webkit-font-smoothing: antialiased; overflow: hidden;
+    display: flex; flex-direction: column; height: 100vh; justify-content: space-between;
+  }
+  body.light { color: #111827; }
+  .top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .hero-num { font-size: 24px; font-weight: 500; letter-spacing: -0.6px; font-variant-numeric: tabular-nums; }
+  .hero-sub { font-size: 10.5px; color: #94a3b8; }
+  body.light .hero-sub, body.light .meta, body.light .sub { color: #64748b; }
+  .pills { display: flex; gap: 8px; align-items: baseline; }
+  .chip { font-size: 10.5px; padding: 2px 6px; border-radius: 99px; background: rgba(52,211,153,.16); color: #34d399; font-variant-numeric: tabular-nums; }
+  .chip.save { background: rgba(251,191,36,.16); color: #fbbf24; }
+  body.light .chip { color: #059669; }
+  body.light .chip.save { color: #b45309; }
+  .bars { display: flex; align-items: flex-end; gap: 2.5px; height: 22px; margin: 3px 0; }
+  .bar { flex: 1; border-radius: 2px; background: rgba(56,189,248,.32); min-height: 2px; }
+  .bar.today { background: #38bdf8; }
+  .list { display: flex; flex-direction: column; gap: 2.5px; overflow: hidden; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; white-space: nowrap; }
+  .name { overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+  .meta { font-size: 10.5px; color: #94a3b8; font-variant-numeric: tabular-nums; flex: 0 0 auto; }
+  .sub { font-size: 11px; color: #94a3b8; }
+</style>
+<div class="top">
+  <div>
+    <span class="hero-num" id="vToday">$0.00</span>
+    <span class="hero-sub" id="lToday"></span>
+  </div>
+  <div class="pills">
+    <span class="chip" id="vCache">0%</span>
+    <span class="chip save" id="vSaved">$0</span>
+  </div>
+</div>
+<div class="bars" id="bars"></div>
+<div class="list" id="list"></div>
+<script>
+  const $ = (id) => document.getElementById(id)
+  const paint = (msg) => {
+    const d = msg.data || {}
+    document.body.classList.toggle('light', msg.theme === 'light')
+    const L = d.labels || {}
+    $('vToday').textContent = d.today || '$0.00'
+    $('lToday').textContent = L.today || 'Today'
+    $('vCache').textContent = `${d.cache ?? 0}% ${L.cache || 'Cache'}`
+    $('vSaved').textContent = `${L.saved || 'Saved'} ${d.saved || '$0'}`
+
+    const bars = $('bars')
+    bars.innerHTML = ''
+    const series = Array.isArray(d.series) ? d.series : []
+    const maxV = Math.max(0.01, ...series)
+    series.forEach((v, i) => {
+      const b = document.createElement('div')
+      b.className = 'bar' + (i === series.length - 1 ? ' today' : '')
+      b.style.height = `${Math.max(10, Math.round((v / maxV) * 100))}%`
+      bars.append(b)
+    })
+
+    const list = $('list')
+    list.innerHTML = ''
+    const items = Array.isArray(d.items) ? d.items : []
+    if (!items.length) {
+      const p = document.createElement('div')
+      p.className = 'sub'
+      p.textContent = L.quiet || ''
+      list.append(p)
+      return
+    }
+    for (const it of items.slice(0, 3)) {
+      const row = document.createElement('div')
+      row.className = 'row'
+      const nm = document.createElement('span')
+      nm.className = 'name'
+      nm.textContent = it.name || ''
+      const mt = document.createElement('span')
+      mt.className = 'meta'
+      mt.textContent = it.cost || ''
+      row.append(nm, mt)
+      list.append(row)
+    }
+  }
+  addEventListener('message', (event) => {
+    const msg = event.data
+    if (!msg || msg.type !== 'ihub:cell') return
+    paint(msg)
+  })
+</script>

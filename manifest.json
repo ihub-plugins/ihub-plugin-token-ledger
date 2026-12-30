@@ -1,0 +1,33 @@
+{
+  "id": "token-ledger",
+  "version": "1.0.0",
+  "name": {
+    "en": "Token Ledger",
+    "zh-CN": "算力账本"
+  },
+  "description": {
+    "en": "Local AI compute observatory: token burn, equivalent cost, cache hit rate, heatmap & Sankey flow",
+    "zh-CN": "本机 AI 算力账本与烧钱雷达：Token 消耗、等效花费、缓存命中率、热力图与桑基流向图"
+  },
+  "icon": "activity",
+  "command": [
+    "./token-ledger"
+  ],
+  "transport": "auto",
+  "panel": "panel",
+  "cache_ttl_seconds": 60,
+  "idle_timeout_seconds": 120,
+  "api_prefixes": [
+    "/api/token-ledger"
+  ],
+  "tiles": [
+    {
+      "id": "cells",
+      "title": {
+        "en": "Token Ledger",
+        "zh-CN": "算力账本"
+      },
+      "path": "/tile/cells"
+    }
+  ]
+}
