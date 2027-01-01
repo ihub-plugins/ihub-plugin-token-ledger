@@ -9,7 +9,8 @@
     "en": "Local AI compute observatory: token burn, equivalent cost, cache hit rate, heatmap & Sankey flow",
     "zh-CN": "本机 AI 算力账本与烧钱雷达：Token 消耗、等效花费、缓存命中率、热力图与桑基流向图"
   },
-  "icon": "activity",
+  "icon": "coins",
+  "app_icon": "icon.svg",
   "command": [
     "./token-ledger"
   ],
